@@ -1,0 +1,3 @@
+[submodule "example/verald-vip"]
+	path = example/verald-vip
+	url = https://github.com/taichi-ishitani/verald-vip.git

@@ -1,0 +1,212 @@
+/// The test module: block_0 behind the AXI VIP's master over AXI4-Lite,
+/// and block_1 as block_0's external register `register_19`, reached
+/// through rggen's AXI4-Lite bridge. The fields' hardware inputs are held
+/// at 0. The test is given at run time, as a runtime argument:
+///
+///     veryl +local test --runtime-arg=VERALD_TESTNAME=BitBashTest
+#[test(rggen_verald_example_test)]
+module rggen_verald_example_test {
+    inst clk: $tb::clock_gen;
+    inst rst: $tb::reset_gen (clk);
+    inst tb : $comp::verald_rggen_verald_example;
+    inst axi: verald_axi::axi_if;
+
+    inst csr_if            : rggen::rggen_axi4lite_if #(ID_WIDTH: 1, ADDRESS_WIDTH: 16, BUS_WIDTH: 32);
+    inst register_19_bus_if: rggen::rggen_bus_if #(ADDRESS_WIDTH: 8, BUS_WIDTH: 32);
+    inst block_1_if        : rggen::rggen_axi4lite_if #(ID_WIDTH: 0, ADDRESS_WIDTH: 8, BUS_WIDTH: 32);
+
+    assign axi.aclk   = clk;
+    assign axi.areset = rst;
+
+    // The VIP's master to block_0's AXI4-Lite interface
+    assign csr_if.awvalid = axi.awvalid;
+    assign axi.awready    = csr_if.awready;
+    assign csr_if.awid    = axi.awid;
+    assign csr_if.awaddr  = axi.awaddr;
+    assign csr_if.awprot  = axi.awprot;
+    assign csr_if.wvalid  = axi.wvalid;
+    assign axi.wready     = csr_if.wready;
+    assign csr_if.wdata   = axi.wdata;
+    assign csr_if.wstrb   = axi.wstrb;
+    assign axi.bvalid     = csr_if.bvalid;
+    assign csr_if.bready  = axi.bready;
+    assign axi.bid        = csr_if.bid;
+    assign axi.bresp      = csr_if.bresp as verald_axi::axi_pkg::response;
+    assign csr_if.arvalid = axi.arvalid;
+    assign axi.arready    = csr_if.arready;
+    assign csr_if.arid    = axi.arid;
+    assign csr_if.araddr  = axi.araddr;
+    assign csr_if.arprot  = axi.arprot;
+    assign axi.rvalid     = csr_if.rvalid;
+    assign csr_if.rready  = axi.rready;
+    assign axi.rid        = csr_if.rid;
+    assign axi.rdata      = csr_if.rdata;
+    assign axi.rresp      = csr_if.rresp as verald_axi::axi_pkg::response;
+    assign axi.rlast      = 1'b1;
+
+    inst u_block_0: block_0 #(
+        ADDRESS_WIDTH: 16     ,
+        BASE_ADDRESS : 16'h1000,
+        ID_WIDTH     : 1      ,
+    ) (
+        i_clk                                    : clk,
+        i_rst                                    : rst,
+        axi4lite_if                              : csr_if,
+        o_register_0_bit_field_0                 : _,
+        o_register_0_bit_field_1                 : _,
+        o_register_0_bit_field_2                 : _,
+        o_register_0_bit_field_3                 : _,
+        o_register_0_bit_field_4                 : _,
+        o_register_0_bit_field_5                 : _,
+        o_register_0_bit_field_6                 : _,
+        i_register_0_bit_field_6                 : '0,
+        o_register_1                             : _,
+        i_register_2_bit_field_0                 : '0,
+        i_register_2_bit_field_2_valid           : '0,
+        i_register_2_bit_field_2                 : '0,
+        o_register_2_bit_field_2                 : _,
+        i_register_2_bit_field_3                 : '0,
+        o_register_2_bit_field_3                 : _,
+        o_register_3_bit_field_0                 : _,
+        o_register_3_bit_field_1                 : _,
+        o_register_3_bit_field_2_trigger         : _,
+        o_register_3_bit_field_3_trigger         : _,
+        i_register_4_bit_field_0_set             : '0,
+        o_register_4_bit_field_0                 : _,
+        i_register_4_bit_field_1_set             : '0,
+        o_register_4_bit_field_1                 : _,
+        o_register_4_bit_field_1_unmasked        : _,
+        i_register_4_bit_field_3_clear           : '0,
+        o_register_4_bit_field_3                 : _,
+        i_register_5_bit_field_0_clear           : '0,
+        o_register_5_bit_field_0                 : _,
+        o_register_5_bit_field_1                 : _,
+        i_register_5_bit_field_2_set             : '0,
+        o_register_5_bit_field_2                 : _,
+        o_register_5_bit_field_3                 : _,
+        i_register_5_bit_field_4_valid           : '0,
+        i_register_5_bit_field_4                 : '0,
+        o_register_5_bit_field_4                 : _,
+        i_register_5_bit_field_5                 : '0,
+        o_register_5_bit_field_5                 : _,
+        i_register_5_bit_field_6_enable          : '0,
+        o_register_5_bit_field_6                 : _,
+        o_register_5_bit_field_7                 : _,
+        o_register_5_bit_field_8                 : _,
+        i_register_5_bit_field_9_lock            : '0,
+        o_register_5_bit_field_9                 : _,
+        o_register_5_bit_field_10                : _,
+        o_register_5_bit_field_11                : _,
+        i_register_6_bit_field_0_set             : '0,
+        o_register_6_bit_field_0                 : _,
+        i_register_6_bit_field_1_set             : '0,
+        o_register_6_bit_field_1                 : _,
+        o_register_6_bit_field_1_unmasked        : _,
+        i_register_6_bit_field_3_set             : '0,
+        o_register_6_bit_field_3                 : _,
+        i_register_6_bit_field_4_set             : '0,
+        o_register_6_bit_field_4                 : _,
+        o_register_6_bit_field_4_unmasked        : _,
+        i_register_6_bit_field_6_clear           : '0,
+        o_register_6_bit_field_6                 : _,
+        i_register_6_bit_field_7_clear           : '0,
+        o_register_6_bit_field_7                 : _,
+        o_register_6_bit_field_8                 : _,
+        o_register_6_bit_field_9                 : _,
+        o_register_7_bit_field_0                 : _,
+        o_register_7_bit_field_1                 : _,
+        o_register_7_bit_field_2                 : _,
+        o_register_7_bit_field_3                 : _,
+        i_register_8_bit_field_0_set             : '0,
+        o_register_8_bit_field_0                 : _,
+        i_register_8_bit_field_1_clear           : '0,
+        o_register_8_bit_field_1                 : _,
+        i_register_8_bit_field_2_set             : '0,
+        o_register_8_bit_field_2                 : _,
+        i_register_8_bit_field_3_clear           : '0,
+        o_register_8_bit_field_3                 : _,
+        o_register_8_bit_field_4                 : _,
+        o_register_8_bit_field_5                 : _,
+        o_register_9_bit_field_0                 : _,
+        o_register_9_bit_field_0_write_trigger   : _,
+        o_register_9_bit_field_0_read_trigger    : _,
+        i_register_9_bit_field_1                 : '0,
+        o_register_9_bit_field_1_read_trigger    : _,
+        o_register_9_bit_field_2                 : _,
+        o_register_9_bit_field_2_write_trigger   : _,
+        o_register_9_bit_field_3                 : _,
+        i_register_9_bit_field_3                 : '0,
+        o_register_9_bit_field_3_write_trigger   : _,
+        o_register_9_bit_field_3_read_trigger    : _,
+        i_register_9_bit_field_4                 : '0,
+        o_register_9_bit_field_4_trigger         : _,
+        i_register_9_bit_field_5                 : '0,
+        o_register_9_bit_field_5_trigger         : _,
+        o_register_10_bit_field_0                : _,
+        o_register_10_bit_field_1                : _,
+        o_register_10_bit_field_2                : _,
+        o_register_11_bit_field_0                : _,
+        o_register_11_bit_field_1                : _,
+        o_register_12_bit_field_0                : _,
+        o_register_12_bit_field_1                : _,
+        o_register_13_bit_field_0                : _,
+        i_register_13_bit_field_1                : '0,
+        o_register_13_bit_field_2                : _,
+        o_register_13_bit_field_3                : _,
+        o_register_13_bit_field_3_write_trigger  : _,
+        o_register_13_bit_field_3_read_trigger   : _,
+        o_register_13_bit_field_4                : _,
+        o_register_13_bit_field_5                : _,
+        o_register_13_bit_field_6                : _,
+        i_register_13_bit_field_6_hw_clear       : '0,
+        o_register_13_bit_field_7                : _,
+        i_register_13_bit_field_7_hw_set         : '0,
+        o_register_13_bit_field_8                : _,
+        i_register_13_bit_field_8_hw_write_enable: '0,
+        i_register_13_bit_field_8_hw_write_data  : '0,
+        i_register_14_bit_field_0_up             : '0,
+        i_register_14_bit_field_0_down           : '0,
+        i_register_14_bit_field_0_clear          : '0,
+        o_register_14_bit_field_0                : _,
+        i_register_14_bit_field_1_up             : '0,
+        i_register_14_bit_field_1_down           : '0,
+        o_register_14_bit_field_1                : _,
+        i_register_15_bit_field_0                : '0,
+        o_register_16_bit_field_0                : _,
+        o_register_17_bit_field_0                : _,
+        register_19_bus_if                       : register_19_bus_if
+    );
+
+    inst u_bridge: rggen::rggen_axi4lite_bridge #(
+        ADDRESS_WIDTH: 8,
+    ) (
+        i_clk      : clk               ,
+        i_rst      : rst               ,
+        bus_if     : register_19_bus_if,
+        axi4lite_if: block_1_if        ,
+    );
+
+    inst u_block_1: block_1 #(
+        ADDRESS_WIDTH: 8,
+    ) (
+        i_clk                                                   : clk,
+        i_rst                                                   : rst,
+        axi4lite_if                                             : block_1_if,
+        o_register_file_0_register_0_bit_field_0                : _,
+        o_register_file_0_register_1_bit_field_0                : _,
+        o_register_file_1_register_0_bit_field_0                : _,
+        o_register_file_1_register_1_bit_field_0                : _,
+        o_register_file_2_register_file_0_register_0_bit_field_0: _,
+        o_register_file_2_register_file_0_register_0_bit_field_1: _,
+        o_register_file_2_register_file_0_register_0_bit_field_2: _,
+        o_register_file_2_register_file_0_register_1_bit_field_0: _
+    );
+
+    initial {
+        tb.set_modport("axi_master", axi.master);
+        tb.set_modport("axi_monitor", axi.monitor);
+        tb.start("RalTest");
+        clk.start();
+        rst.assert(clk);
+    }
+}

@@ -1,0 +1,11 @@
+[project]
+name = "rggen_verald_example"
+version = "0.1.0"
+
+[[components]]
+path = "."
+
+[dependencies]
+rggen = { github = "rggen/rggen-veryl-rtl", version = "0.8.1" }
+# verald-vip's AXI VIP; verald-vip is a submodule until it is published.
+verald_axi = { path = "verald-vip/axi" }

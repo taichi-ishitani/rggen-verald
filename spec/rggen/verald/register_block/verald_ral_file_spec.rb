@@ -39,7 +39,7 @@ RSpec.describe 'register_block/verald_ral_file' do
 
   let(:expected_code) do
     ['block_0_ral.rs', 'block_1_ral.rs']
-      .map { |file| File.binread(File.join(RGGEN_VERALD_ROOT, 'example', file)) }
+      .map { |file| File.binread(File.join(RGGEN_VERALD_ROOT, 'example', 'src', file)) }
   end
 
   describe 'use declarations' do
